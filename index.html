@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'sha256-Ms5MBRjZDk70KP94zlV+tkfOQH7mfCid+poLew48ulM='; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapstuff</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f5f6f4; color: #20332d; font: 16px/1.6 system-ui, sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 48px 24px; }
+    header { margin-bottom: 36px; border-bottom: 1px solid #c9d1cc; padding-bottom: 22px; }
+    h1 { margin: 0; font-size: 2rem; line-height: 1.2; }
+    header p { margin: 8px 0 0; color: #52635b; }
+    .project { display: block; max-width: 640px; color: inherit; text-decoration: none; }
+    .project img { display: block; width: 100%; max-width: 320px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #e0e7e2; border: 1px solid #c9d1cc; }
+    h2 { font-size: 1.3rem; line-height: 1.35; margin: 15px 0 4px; color: #245b44; }
+    .project p { margin: 0; color: #52635b; }
+    .project:hover h2 { text-decoration: underline; }
+    a:focus-visible { outline: 3px solid #245b44; outline-offset: 5px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Mapstuff</h1>
+      <p>Interactive maps, historical landscapes and spatial experiments.</p>
+    </header>
+    <a class="project" href="./projects/harjavalta/">
+      <img src="./projects/harjavalta/preview.webp" alt="Harjavalta coastline visualization" width="320" height="180">
+      <h2>Harjavalta 3D Coastline Explorer</h2>
+      <p>An interactive reconstruction of the changing coastline, 3500–1500 BC.</p>
+    </a>
+  </main>
+</body>
+</html>
