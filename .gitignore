@@ -1,0 +1,29 @@
+# Credentials and local configuration
+.env
+.env.*
+*.pem
+*.key
+
+# Python and Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+
+# Raw geospatial data and local archives
+*.tif
+*.tiff
+*.zip
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor and temporary files
+.vscode/
+.idea/
+*.tmp
+*.bak
+*.swp
+*~
