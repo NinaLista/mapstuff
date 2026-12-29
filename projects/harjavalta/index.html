@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="
+  default-src 'none';
+  script-src 'self' 'sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu';
+  script-src-attr 'none';
+  style-src 'self';
+  style-src-attr 'none';
+  img-src 'self' blob:;
+  connect-src 'self';
+  object-src 'none';
+  base-uri 'none';
+  form-action 'none';
+  worker-src 'none';
+">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harjavalta · 3500–1500 BC Coastline Explorer</title>
+
+  <!-- Three.js r128 (pinned + SRI) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- APP SHELL: Mobile vertical flow / Desktop editorial split -->
+  <div class="app-shell">
+
+    <!-- TOP EDITORIAL HEADER -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="header-brand-row">
+          <div class="brand-lockup">
+            <span class="brand-title">Harjavalta</span>
+            <span class="brand-meta">61°19′N · 22°09′E · 3500–1500 BC</span>
+          </div>
+          <button type="button" id="btn-about-mobile" class="about-btn about-btn-mobile">
+            <span>About the data</span>
+            <span class="about-icon">i</span>
+          </button>
+        </div>
+
+        <nav class="view-nav" aria-label="Map views">
+          <button type="button" data-view="coast" class="view-btn is-active">Coast</button>
+          <button type="button" data-view="terrain" class="view-btn">Terrain</button>
+          <button type="button" data-view="uplift" class="view-btn">Uplift</button>
+          <button type="button" data-view="deeptime" class="view-btn">Deep Time</button>
+        </nav>
+
+        <button type="button" id="btn-about-desktop" class="about-btn about-btn-desktop">
+          <span>About the data</span>
+          <span class="about-icon">i</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT: Desktop left editorial sidebar + right map/timeline; Mobile stacked -->
+    <div class="workspace">
+
+      <!-- RIGHT COLUMN ON DESKTOP / TOP ON MOBILE: 3D Map + Timeline -->
+      <main class="map-column">
+
+        <!-- 3D MAP VIEWPORT -->
+        <section id="map-viewport" aria-label="3D Harjavalta coastline map">
+          <div id="canvas-container" tabindex="0"></div>
+          <div id="labels-layer"></div>
+
+          <!-- Top-right unified segmented map control bar -->
+          <div class="map-controls-top">
+            <div class="map-toolbar">
+              <button type="button" id="btn-labels" class="is-active tool-labels" title="Toggle modern landmark labels">Labels</button>
+              <button type="button" id="btn-site-names" title="Toggle Kyppi site names">Sites</button>
+              <button type="button" id="btn-reset-cam" class="tool-icon tool-reset" title="Reset camera">↺</button>
+              <button type="button" id="btn-zoom-in" class="tool-icon" title="Zoom in">+</button>
+              <button type="button" id="btn-zoom-out" class="tool-icon" title="Zoom out">−</button>
+            </div>
+
+            <!-- Subtle North Compass Arrow -->
+            <button type="button" id="compass-btn" class="compass-btn" title="Align North">
+              <span class="compass-label">N</span>
+              <svg id="compass-needle" class="compass-needle" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L19 20L12 16L5 20L12 2Z" fill="#f6f5f1" stroke="#1e2a2d" stroke-width="1.5" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Bottom-center sleek shoreline checkbox strip -->
+          <div class="shoreline-wrap">
+            <div class="shoreline-bar">
+              <label class="shoreline-check">
+                <input id="chk-shorelines" type="checkbox" checked />
+                <span>Paleoshorelines</span>
+              </label>
+              <span class="shoreline-swatch-item">
+                <span class="swatch-line swatch-primary"></span>
+                <span>3500 BC</span>
+              </span>
+              <span class="shoreline-swatch-item">
+                <span class="swatch-line swatch-interval"></span>
+                <span>100 yr intervals</span>
+              </span>
+              <label id="river-wrap" class="hidden shoreline-check is-river shoreline-divider" title="Show modern Kokemäenjoki channel for geographic orientation">
+                <input id="chk-river" type="checkbox" checked />
+                <span>Modern river</span>
+              </label>
+              <label id="cutaway-wrap" class="hidden shoreline-check shoreline-divider">
+                <input id="chk-cutaway" type="checkbox" />
+                <span>Cutaway</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- DIRECT DESIGN CREDIT BELOW MAP -->
+        <div class="map-credit">
+          Layout and visual styling adapted from Lake Bonneville by Brian Busch, 30 Day Map Challenge 2026.
+          <a href="https://buschbrian.github.io/projects/lake-bonneville/" target="_blank" rel="noopener noreferrer">https://buschbrian.github.io/projects/lake-bonneville/</a>
+        </div>
+
+        <!-- TIMELINE & WATER-LEVEL CURVE SCRUBBER -->
+        <section class="timeline-section">
+          <div class="timeline-inner">
+            <div class="timeline-row">
+              <!-- Circular Teal Play Button -->
+              <button type="button" id="btn-play" class="play-btn" aria-label="Play timeline">
+                <span id="play-icon" class="play-icon is-paused">▶</span>
+              </button>
+
+              <!-- Interactive Water-Level Curve Chart -->
+              <div class="curve-wrap">
+                <div id="curve-scrubber" role="slider" tabindex="0" aria-label="Water level timeline 3500 BC to 1500 BC" aria-valuemin="-3500" aria-valuemax="-1500" aria-valuenow="-2500">
+                  <svg id="curve-svg" class="curve-svg" viewBox="0 0 320 48" preserveAspectRatio="none">
+                    <line x1="0" y1="45" x2="320" y2="45" stroke="rgba(24,35,40,0.22)" stroke-width="1" />
+                    <path id="curve-area" d="" fill="rgba(44, 82, 120, 0.18)" />
+                    <path id="curve-line" d="" fill="none" stroke="#2c5278" stroke-width="2" vector-effect="non-scaling-stroke" />
+                    <line id="scrubber-line" x1="160" y1="0" x2="160" y2="47" stroke="#1f543d" stroke-width="2" vector-effect="non-scaling-stroke" />
+                  </svg>
+                  <div id="scrubber-knob" class="scrubber-knob"></div>
+                </div>
+                <div class="timeline-axis">
+                  <span>3500 BC</span>
+                  <span class="timeline-hint">Drag curve to scrub water level</span>
+                  <span>1500 BC</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stage Buttons Grid -->
+            <div class="stage-grid">
+              <button type="button" data-year="-3500" class="stage-btn">3500 BC</button>
+              <button type="button" data-year="-3000" class="stage-btn">3000 BC</button>
+              <button type="button" data-year="-2500" class="stage-btn is-active">2500 BC</button>
+              <button type="button" data-year="-2000" class="stage-btn">2000 BC</button>
+              <button type="button" data-year="-1500" class="stage-btn">1500 BC</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- LEFT EDITORIAL SIDEBAR ON DESKTOP / BELOW TIMELINE ON MOBILE -->
+      <aside class="sidebar">
+        <div class="sidebar-inner">
+
+          <!-- Eyebrow + Big Editorial Title -->
+          <div class="eyebrow">
+            Satakunta <span class="eyebrow-sep">/</span> Kokemäenjoki Valley
+          </div>
+          <h1 class="site-title">Harjavalta Coast</h1>
+
+          <!-- Navigation Dropdown Row (Select archeo site / 29 Kyppi sites) -->
+          <div class="site-select-row">
+            <select id="site-select" class="site-select">
+              <option value="">Select a place…</option>
+            </select>
+          </div>
+
+          <!-- Local MML Data Loader -->
+          <div class="data-loader-row">
+            <span id="data-status" class="status-muted">Synthetic preview (no MML loaded)</span>
+            <label for="mml-file-input" class="loader-trigger">Load MML .zip…</label>
+            <input id="mml-file-input" type="file" multiple accept=".zip,.json,.gz,.webp" class="hidden" />
+          </div>
+
+          <!-- Active Inspected Place / Kyppi Site Details -->
+          <div id="inspect-card" class="hidden inspect-card">
+            <div class="inspect-header">
+              <div>
+                <div id="inspect-type" class="inspect-type">Kyppi Site</div>
+                <h3 id="inspect-title" class="inspect-title">Hiittenharju</h3>
+              </div>
+              <button type="button" id="btn-close-inspect" class="icon-close-btn" aria-label="Clear inspected place">✕</button>
+            </div>
+
+            <dl class="inspect-dl">
+              <div class="inspect-row">
+                <dt>ETRS-TM35FIN</dt>
+                <dd id="inspect-coords" class="inspect-coords">E 239515, N 6805864</dd>
+              </div>
+              <div id="row-aikakausi" class="inspect-row">
+                <dt>Aikakausi</dt>
+                <dd id="inspect-period" class="inspect-val">—</dd>
+              </div>
+              <div id="row-ref" class="inspect-row">
+                <dt>Archeo ref</dt>
+                <dd id="inspect-ref" class="inspect-val">—</dd>
+              </div>
+              <div class="inspect-row inspect-row-water">
+                <dt>At <span id="inspect-year-label">2500 BC</span></dt>
+                <dd id="inspect-rel-water" class="inspect-water-dry">—</dd>
+              </div>
+            </dl>
+
+            <div id="row-kyppi" class="inspect-link-wrap">
+              <a id="inspect-link" href="#" target="_blank" rel="noopener noreferrer" class="inspect-link">
+                <span>Open Kyppi record</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Terracotta Year + Stage Title + Description -->
+          <div class="stage-readout">
+            <div id="readout-year" class="readout-year">2500 BC</div>
+            <h2 id="readout-stage" class="readout-stage">Early Kiukainen</h2>
+            <p id="readout-desc" class="readout-desc">
+              Retreating Litorina Sea forms a sheltered archipelago and estuary along the Kokemäenjoki corridor.
+            </p>
+          </div>
+
+          <!-- Clean Hairline Tabular Metrics -->
+          <dl class="metrics-list">
+            <div class="metric-row">
+              <dt class="metric-label">Water level</dt>
+              <dd class="metric-value-wrap">
+                <span id="metric-level" class="metric-num">35.5</span>
+                <span class="metric-unit">m</span>
+                <span class="metric-sub">N2000 (est.)</span>
+              </dd>
+            </div>
+            <div class="metric-row">
+              <dt class="metric-label">Sea coverage</dt>
+              <dd class="metric-value-wrap">
+                <span id="metric-sea" class="metric-num">52%</span>
+                <span id="metric-sea-km" class="metric-sub">208 km²</span>
+              </dd>
+            </div>
+            <div class="metric-row">
+              <dt class="metric-label">Land area</dt>
+              <dd class="metric-value-wrap">
+                <span id="metric-land" class="metric-num">48%</span>
+                <span id="metric-land-km" class="metric-sub">192 km²</span>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Vertical Relief Control & Site Legend -->
+          <div class="sidebar-footer">
+            <div class="relief-row">
+              <label for="exag-slider" class="relief-label">
+                Vertical relief <span id="exag-val" class="relief-val">6×</span>
+              </label>
+              <input id="exag-slider" type="range" min="5" max="8" step="0.5" value="6" class="subtle-slider" />
+            </div>
+
+            <!-- Compact Period Legend -->
+            <div class="period-legend">
+              <span class="legend-item"><span class="site-dot dot-pyheensilta"></span>Pyheensilta</span>
+              <span class="legend-item"><span class="site-dot dot-both"></span>Pyheensilta &amp; Kiukainen</span>
+              <span class="legend-item"><span class="site-dot dot-kiukainen"></span>Kiukainen</span>
+              <span class="legend-item"><span class="site-dot dot-kivikausi"></span>Kivikausi (tark.)</span>
+            </div>
+
+            <!-- Quiet Prototype & Attribution Note -->
+            <p id="data-footnote" class="data-footnote">
+              Synthetic preview topography with placeholder sea-level curve (GLARE pending). Archaeological sites: Museovirasto Kyppi (CC BY 4.0). Land colors follow elevation only.
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ABOUT MODAL -->
+  <div id="about-modal" class="hidden modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title">About the data</h2>
+        <button type="button" id="btn-close-about" class="icon-close-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <h3 class="inspect-type">DATA SOURCES &amp; CREDITS</h3>
+
+        <p>
+          <strong>Elevation data</strong><br />
+          National Land Survey of Finland (Maanmittauslaitos), Elevation model 2 m (Korkeusmalli 2 m).<br />
+          Downloaded via CSC Paituli, 12/2026.<br />
+          Modified: resampled from 2 m to 10 m; hillshade and ambient occlusion derived from the elevation data.<br />
+          Licence: CC BY 4.0.
+        </p>
+
+        <p>
+          <strong>Modern river data</strong><br />
+          National Land Survey of Finland (Maanmittauslaitos), Topographic Database (Maastotietokanta), 2025 edition, Virtavesialue (class 36313).<br />
+          Downloaded via CSC Paituli, 12/2026.<br />
+          Modified: river polygons clipped to the study area and rasterized to a 10 m grid.<br />
+          Licence: CC BY 4.0.
+        </p>
+
+        <p>
+          MML open data licence:<br />
+          https://www.maanmittauslaitos.fi/avoindata-lisenssi-cc40
+        </p>
+
+        <p>
+          Data distribution: CSC Paituli.<br />
+          https://paituli.csc.fi/
+        </p>
+
+        <p>
+          <strong>Archaeological sites</strong><br />
+          Finnish Heritage Agency (Museovirasto), Ancient Relics Register (Muinaisjäännösrekisteri / Kyppi).<br />
+          Modified: selection of 29 archaeological sites and adaptation for interactive map visualization.<br />
+          Licence: CC BY 4.0.<br />
+          https://www.kyppi.fi/
+        </p>
+
+        <p>
+          <strong>Archaeological references</strong><br />
+          Soisalo (2025); Soisalo &amp; Roiha (2022); VARK (Finnish Heritage Agency).
+        </p>
+
+        <p>
+          Creative Commons Attribution 4.0 International:<br />
+          https://creativecommons.org/licenses/by/4.0/
+        </p>
+
+        <h3 class="inspect-type credit-heading">SOFTWARE</h3>
+
+        <p>
+          <strong>Three.js r128</strong><br />
+          MIT License.<br />
+          https://github.com/mrdoob/three.js/blob/r128/LICENSE
+        </p>
+
+        <h3 class="inspect-type credit-heading">Design acknowledgement</h3>
+
+        <p>
+          The layout and visual styling are adapted from Brian Busch's Lake Bonneville visualization, part of the 30 Day Map Challenge 2026.
+        </p>
+
+        <p>
+          The Harjavalta project uses Finnish elevation data, river geometries and archaeological records, with independently developed data-processing workflows and Harjavalta-specific visualization functionality.
+        </p>
+
+        <p>
+          <a href="https://buschbrian.github.io/projects/lake-bonneville/" target="_blank" rel="noopener noreferrer" class="credit-link">https://buschbrian.github.io/projects/lake-bonneville/</a>
+        </p>
+
+        <p class="credit-controls">
+          <strong>Water level model &amp; controls:</strong> A placeholder sea-level curve (~50 m down to ~23 m N2000) is used until <code>glare_patch.json</code> is integrated. Terrain color follows elevation only. Drag to rotate · Right-drag or two fingers to pan · Scroll or pinch to zoom · Click any pin or map cell to inspect · Drag the water curve to scrub 3500–1500 BC.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error Message Box -->
+  <div id="error-banner" class="hidden error-banner">
+    <h2 class="error-title">3D Renderer Unavailable</h2>
+    <p id="error-text" class="error-text"></p>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

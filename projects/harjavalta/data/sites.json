@@ -1,0 +1,263 @@
+[
+  {
+    "id": 1,
+    "name": "Hiittenharju",
+    "e": 239514.57,
+    "n": 6805863.55,
+    "period": "Pyheensilta",
+    "ref": "Soisalo 2025; VARK",
+    "url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=79010015"
+  },
+  {
+    "id": 2,
+    "name": "Lyytikänharju",
+    "e": 239388.62,
+    "n": 6806740.19,
+    "period": "Pyheensilta ja Kiukainen",
+    "ref": "Soisalo 2025; Soisalo & Roiha 2022",
+    "url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=79010025"
+  },
+  {
+    "id": 3,
+    "name": "Palokangas",
+    "e": 238268.07,
+    "n": 6804579.05,
+    "period": "Kivikausi, tarkentamaton",
+    "ref": "—",
+    "url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000006683"
+  },
+  {
+    "id": 4,
+    "name": "Taimela",
+    "e": 229769.0,
+    "n": 6804021.0,
+    "period": "Kivikausi, tarkentamaton",
+    "ref": "—",
+    "url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000020291"
+  },
+  {
+    "id": 5,
+    "name": "Printunrinta",
+    "e": 229330.0,
+    "n": 6805809.0,
+    "period": "Pyheensilta",
+    "ref": "Soisalo 2025",
+    "url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000035357"
+  },
+  {
+    "id": 6,
+    "name": "Palokangas 1",
+    "e": 237948.0,
+    "n": 6804167.0,
+    "period": "Pyheensilta",
+    "ref": "Soisalo 2025",
+    "url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000047272"
+  },
+  {
+    "id": 7,
+    "name": "Kaunismäki A ja B",
+    "e": 233148.12,
+    "n": 6806723.17,
+    "period": "Kiukainen",
+    "ref": "Soisalo & Roiha 2022",
+    "url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=79010001"
+  },
+  {
+    "id": 8,
+    "name": "Saamanmäki",
+    "e": 234987.38,
+    "n": 6805653.61,
+    "period": "Kiukainen",
+    "ref": "Soisalo & Roiha 2022",
+    "url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=79010006"
+  },
+  {
+    "id": 9,
+    "name": "Kuusisto E",
+    "e": 235208.29,
+    "n": 6806292.35,
+    "period": "Kiukainen",
+    "ref": "Soisalo & Roiha 2022",
+    "url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=79010009"
+  },
+  {
+    "id": 10,
+    "name": "Kuusisto W",
+    "e": 233466.0,
+    "n": 6805920.49,
+    "period": "Kivikausi, tarkentamaton",
+    "ref": "—",
+    "url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=79010014"
+  },
+  {
+    "id": 11,
+    "name": "Kaasanmäki N ja Kaasanmäki",
+    "e": 233751.88,
+    "n": 6808144.61,
+    "period": "Kivikausi, tarkentamaton",
+    "ref": "—",
+    "url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=79010018"
+  },
+  {
+    "id": 12,
+    "name": "Vainionmäki (Tuurmannin mäki)",
+    "e": 234305.66,
+    "n": 6807399.91,
+    "period": "Kivikausi, tarkentamaton",
+    "ref": "—",
+    "url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=79010020"
+  },
+  {
+    "id": 13,
+    "name": "Sievarintie E",
+    "e": 238512.96,
+    "n": 6807704.8,
+    "period": "Kiukainen",
+    "ref": "Soisalo & Roiha 2022",
+    "url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=79010023"
+  },
+  {
+    "id": 14,
+    "name": "Vuossein pelto",
+    "e": 235045.05,
+    "n": 6798634.36,
+    "period": "Kivikausi, tarkentamaton",
+    "ref": "—",
+    "url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=262010042"
+  },
+  {
+    "id": 15,
+    "name": "Saine",
+    "e": 234935.44,
+    "n": 6798752.38,
+    "period": "Kivikausi, tarkentamaton",
+    "ref": "—",
+    "url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=262010044"
+  },
+  {
+    "id": 16,
+    "name": "Sorto",
+    "e": 230213.3,
+    "n": 6807143.98,
+    "period": "Kivikausi, tarkentamaton",
+    "ref": "—",
+    "url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=531010001"
+  },
+  {
+    "id": 17,
+    "name": "Kaasanmäki (Soinila)",
+    "e": 233580.0,
+    "n": 6808829.0,
+    "period": "Kivikausi, tarkentamaton",
+    "ref": "—",
+    "url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=531010015"
+  },
+  {
+    "id": 18,
+    "name": "Uotinmäki ja Uotinmäki W",
+    "e": 230591.15,
+    "n": 6806667.18,
+    "period": "Kiukainen",
+    "ref": "Soisalo & Roiha 2022",
+    "url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000001335"
+  },
+  {
+    "id": 19,
+    "name": "Pitkäpäälä",
+    "e": 233750.88,
+    "n": 6806146.4,
+    "period": "Kivikausi, tarkentamaton",
+    "ref": "—",
+    "url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000006681"
+  },
+  {
+    "id": 20,
+    "name": "Hakala",
+    "e": 233690.91,
+    "n": 6805733.57,
+    "period": "Kiukainen",
+    "ref": "Soisalo & Roiha 2022",
+    "url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000006682"
+  },
+  {
+    "id": 21,
+    "name": "Kyllijoki 2",
+    "e": 229888.42,
+    "n": 6808382.49,
+    "period": "Kivikausi, tarkentamaton",
+    "ref": "—",
+    "url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000016849"
+  },
+  {
+    "id": 22,
+    "name": "Mäkelä III",
+    "e": 228518.98,
+    "n": 6807792.72,
+    "period": "Kivikausi, tarkentamaton",
+    "ref": "—",
+    "url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000016850"
+  },
+  {
+    "id": 23,
+    "name": "Kraakanmäki 1",
+    "e": 237169.0,
+    "n": 6805779.0,
+    "period": "Kiukainen",
+    "ref": "Soisalo & Roiha 2022",
+    "url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000022767"
+  },
+  {
+    "id": 24,
+    "name": "Kraakanmäki 2",
+    "e": 237354.0,
+    "n": 6805949.0,
+    "period": "Kiukainen",
+    "ref": "Soisalo & Roiha 2022",
+    "url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000022768"
+  },
+  {
+    "id": 25,
+    "name": "Peltomäki",
+    "e": 230346.0,
+    "n": 6800597.0,
+    "period": "Kivikausi, tarkentamaton",
+    "ref": "—",
+    "url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000035375"
+  },
+  {
+    "id": 26,
+    "name": "Kraakanmäki 3",
+    "e": 236798.0,
+    "n": 6805719.0,
+    "period": "Kiukainen",
+    "ref": "Soisalo & Roiha 2022",
+    "url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000038606"
+  },
+  {
+    "id": 27,
+    "name": "Kortteenrapakko",
+    "e": 236475.0,
+    "n": 6805399.0,
+    "period": "Kiukainen",
+    "ref": "Soisalo & Roiha 2022",
+    "url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000038607"
+  },
+  {
+    "id": 28,
+    "name": "Palokangas 2",
+    "e": 238290.0,
+    "n": 6804001.0,
+    "period": "Kivikausi, tarkentamaton",
+    "ref": "—",
+    "url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000047343"
+  },
+  {
+    "id": 29,
+    "name": "Kauliomäki",
+    "e": 232561.0,
+    "n": 6799025.0,
+    "period": "Kivikausi, tarkentamaton",
+    "ref": "—",
+    "url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000052461"
+  }
+]

@@ -1,0 +1,35 @@
+# Licensing and third-party materials
+
+Harjavalta 3D Coastline Explorer — 2026
+
+## Project software
+
+No additional licence for reuse, modification or redistribution of the project-specific software and design is granted at this time.
+
+## Geospatial and archaeological data
+
+- National Land Survey of Finland — Elevation Model 2 m: Creative Commons Attribution 4.0 International (CC BY 4.0).
+- National Land Survey of Finland — Topographic Database: Creative Commons Attribution 4.0 International (CC BY 4.0).
+- Finnish Heritage Agency — Ancient Relics Register: Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+https://creativecommons.org/licenses/by/4.0/
+
+Processed datasets remain subject to their respective source licences. Modifications and data sources are documented in the application and README.
+
+## Third-party software
+
+- Three.js r128 — MIT License.
+
+https://github.com/mrdoob/three.js/blob/r128/LICENSE
+
+## Design acknowledgement
+
+Layout and visual styling adapted from *Lake Bonneville* by Brian Busch, 30 Day Map Challenge 2026.
+
+https://buschbrian.github.io/projects/lake-bonneville/
+
+No licence or additional permissions are granted by this notice for third-party designs, software or other materials.
+
+## Disclaimer
+
+This project is provided as an experimental research visualization without warranties regarding accuracy, completeness or suitability for any particular purpose.

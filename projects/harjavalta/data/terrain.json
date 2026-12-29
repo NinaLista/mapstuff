@@ -1,0 +1,24 @@
+{
+  "crs": "EPSG:3067",
+  "verticalDatum": "N2000",
+  "bounds": {
+    "eMin": 224000.0,
+    "eMax": 242000.0,
+    "nMin": 6798000.0,
+    "nMax": 6810000.0
+  },
+  "grid": {
+    "width": 1800,
+    "height": 1200,
+    "cellSizeM": 10.0,
+    "minElevM": 10.076,
+    "maxElevM": 75.273,
+    "encoding": "uint16-le-gzip"
+  },
+  "files": {
+    "ground": "ground.gz",
+    "light": "light-basin.webp",
+    "lightSmall": "light-basin-small.webp"
+  },
+  "glareLoaded": false
+}
